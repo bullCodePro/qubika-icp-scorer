@@ -1,0 +1,94 @@
+# ============================================================================
+# ICP Configuration - Qubika
+# ============================================================================
+# Pesos del scoring (suman 100). Modificar acá para tunear el modelo
+# sin tocar código.
+# ============================================================================
+
+scoring_weights:
+  vertical_fit: 25         # match con verticales priorizados de Qubika
+  ai_data_momentum: 25     # hiring data/ML + mention AI = budget asignado
+  size_fit: 15             # sweet spot 500-2000 empleados
+  stack_signal: 15         # Databricks > Snowflake > AWS
+  geo_fit: 10              # HQ en US
+  case_analog: 10          # hay caso de Qubika analogo
+
+# ============================================================================
+# Vertical scoring
+# ============================================================================
+# Cuanto suma cada vertical al score. Verticales con mas case-study density
+# en Qubika reciben mas puntos.
+# ============================================================================
+
+vertical_scores:
+  fintech: 25         # Avant, OnePay, Pagaya, Ripple
+  healthtech: 25      # Tabula Rasa, CardieX, Carebridge, Therapydia
+  insurtech: 22       # adyacente a financial services
+  saas_b2b: 20        # Databook, Pluralsight (menos density)
+  competitor: 0       # se penaliza fuerte abajo
+  retail-giant: 5     # Walmart fit es OnePay, no el retailer
+  bank-giant: 5       # captive de Big 4
+
+# ============================================================================
+# Size scoring
+# ============================================================================
+# Sweet spot 500-2000 empleados. Penaliza extremos.
+# ============================================================================
+
+size_scores:
+  "<300": 3
+  "300-500": 11
+  "500-1000": 15
+  "1000-3000": 14
+  "3000-5000": 9
+  "5000-10000": 5
+  "10000+": 2
+  "unknown": 5
+
+# ============================================================================
+# AI/Data Momentum
+# ============================================================================
+
+momentum_scores:
+  hiring_data_ml: 15       # señal mas predictiva: HAY budget
+  homepage_mentions_ai: 10
+
+# ============================================================================
+# Stack signal
+# ============================================================================
+
+stack_scores:
+  mentions_databricks: 10  # Qubika es Databricks Gold Partner
+  mentions_snowflake: 3    # tambien partner pero menos diferenciador
+  cloud_aws: 2             # Qubika tambien es AWS partner
+  stack_cap: 15            # cap maximo de stack signal
+
+# ============================================================================
+# Geo scoring
+# ============================================================================
+
+geo_scores:
+  US: 10
+  other: 3
+
+# ============================================================================
+# Anti-fit penalties
+# ============================================================================
+# Estos son los modificadores negativos. Mandan empresas al fondo del ranking.
+# ============================================================================
+
+anti_fit_penalties:
+  competitor: -100              # Globant, Endava, EPAM = anti-fit absoluto
+  giant_locked: -50             # Walmart, JPMorgan = locked-in con Big 4
+  too_big: -15                  # 10000+ empleados sin ser competitor/giant
+  too_small: -5                 # menos de 300 empleados
+
+# ============================================================================
+# Verticales con caso analogo en portfolio de Qubika
+# ============================================================================
+
+verticals_with_case_analog:
+  - fintech
+  - healthtech
+  - insurtech
+  - saas_b2b

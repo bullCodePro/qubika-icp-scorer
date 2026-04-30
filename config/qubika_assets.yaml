@@ -1,0 +1,172 @@
+# ============================================================================
+# Qubika Assets Catalog
+# ============================================================================
+# Catalogo de cases, partners y accelerators de Qubika que se usan para
+# personalizar el outbound. Cada cuenta del CSV ranqueado se matchea con
+# UN asset de este catalogo segun su vertical y señales detectadas.
+# ============================================================================
+
+cases:
+
+  avant:
+    label: "Avant case study"
+    vertical: fintech
+    sub_focus: "lender / credit / underwriting"
+    metric: "10x faster ML predictions and 60% cost reduction in data initiatives"
+    description: "Building a new generation of data and AI-driven financial services for 3M+ customers"
+    use_when:
+      - "fintech with lending, credit, BNPL or underwriting focus"
+
+  onepay:
+    label: "OnePay (Walmart fintech) case study"
+    vertical: fintech
+    sub_focus: "neobank / consumer banking"
+    metric: "scaled to 1M+ users with 4.7 App Store rating"
+    description: "All-in-one financial experience built as a transformational partner to Walmart's fintech"
+    use_when:
+      - "fintech consumer / neobank / payments app"
+
+  pagaya:
+    label: "AI-driven asset management positioning"
+    vertical: fintech
+    sub_focus: "AI-native financial services"
+    metric: "production ML models for credit decisions at scale"
+    description: "Working with AI-first fintechs leveraging ML for risk and underwriting"
+    use_when:
+      - "fintech that is explicitly AI-native"
+
+  tabula_rasa:
+    label: "Tabula Rasa case study"
+    vertical: healthtech
+    sub_focus: "regulated healthcare platforms"
+    metric: "drug traceability platform launched rapidly on regulated infrastructure"
+    description: "Agile product management on highly regulated clinical workflows"
+    use_when:
+      - "healthtech with regulatory complexity or clinical workflows"
+
+  cardiex_celbrea:
+    label: "CardieX and Celbrea cases"
+    vertical: healthtech
+    sub_focus: "medical devices / wearables / monitoring"
+    metric: "AI-powered medical devices and award-winning health monitoring systems"
+    description: "Wearables and connected medical devices with embedded AI"
+    use_when:
+      - "healthtech building devices, wearables, or sensor-based products"
+
+  youscience:
+    label: "YouScience case study"
+    vertical: saas_b2b
+    sub_focus: "ML personalization at scale"
+    metric: "500+ ML experiments and neural network models in production"
+    description: "Hyper-personalized career paths using machine learning"
+    use_when:
+      - "SaaS B2B with personalization or ML matching as core value prop"
+      - "edtech, hr-tech or behavioral platforms"
+
+  databook:
+    label: "Databook case study (Built on Databricks)"
+    vertical: saas_b2b
+    sub_focus: "revenue intelligence / data platforms"
+    metric: "modernized revenue intelligence by replacing fragmented data infrastructure"
+    description: "Unified metrics foundation built jointly with Databricks"
+    use_when:
+      - "SaaS B2B in revenue ops, sales intelligence or data infra"
+      - "any account already on Databricks"
+
+# ============================================================================
+# Partner assets
+# ============================================================================
+# Cuando una cuenta tiene señal de Databricks, este es el anchor mas fuerte
+# porque desbloquea co-sell warm via los DSMs de Databricks.
+# ============================================================================
+
+partners:
+
+  databricks_gold:
+    label: "Databricks Gold Partner status"
+    metric: "200+ certified Databricks engineers and recently upgraded from Elite"
+    description: "Recognized Databricks Gold Partner with deep co-sell relationship"
+    use_when:
+      - "account mentions Databricks publicly"
+      - "account is on Databricks customer list"
+
+  snowflake_partner:
+    label: "Snowflake Partner"
+    metric: "Snowflake-certified team building data platforms"
+    description: "Active Snowflake delivery partner"
+    use_when:
+      - "account mentions Snowflake publicly"
+
+# ============================================================================
+# Accelerators
+# ============================================================================
+
+accelerators:
+
+  qbricks:
+    label: "QBricks accelerator"
+    metric: "Built on Databricks AI agent framework, SOC 2 / GDPR / ISO 27001 compliant"
+    description: "Enterprise accelerator that streamlines development of AI agents"
+    use_when:
+      - "account is building or planning AI agents"
+      - "regulated industry with compliance needs"
+
+  agentic_factory:
+    label: "Agentic Factory"
+    metric: "industry-specific AI agents built with LangGraph + Anthropic + Databricks"
+    description: "Vertical AI agents tailored to industry-specific challenges"
+    use_when:
+      - "account is exploring AI agents but vertical is not Databricks-anchored"
+
+  accelerate_ai:
+    label: "AccelerateAI framework"
+    metric: "AI-native delivery framework recognized as AI Exponential by Constellation"
+    description: "Best-practices framework for AI delivery"
+    use_when:
+      - "account is in early AI exploration phase"
+
+# ============================================================================
+# Industry credentials (compliance que Qubika tiene)
+# ============================================================================
+
+certifications:
+  - "SOC 2 Type 2"
+  - "ISO 27001"
+  - "NIST AI Risk Management Framework"
+  - "CIS Controls"
+  - "HIPAA-aware delivery"
+  - "GDPR compliant"
+
+# ============================================================================
+# Hook templates
+# ============================================================================
+# Plantillas de openers para outbound. El codigo de personalize.py va a
+# elegir el template correcto segun la señal mas fuerte detectada en
+# la cuenta y va a rellenar las variables.
+# ============================================================================
+
+hook_templates:
+
+  databricks_signal:
+    template: "Saw {company} on Databricks — we're a Gold Partner with 200+ certified engineers"
+    priority: 1
+
+  hiring_plus_ai:
+    template: "{company} is hiring data/ML engineers and pushing AI in product — we help teams ship 10x faster"
+    priority: 2
+
+  ai_only:
+    template: "Noticed {company}'s AI roadmap — we partner with teams scaling from prototype to production"
+    priority: 3
+
+  hiring_only:
+    template: "{company} is hiring data engineers — we extend in-house teams with senior nearshore data talent"
+    priority: 4
+
+  snowflake_signal:
+    template: "Saw {company} on Snowflake — we're a Snowflake partner and help with data + AI on top"
+    priority: 5
+
+  vertical_only:
+    template: "Tracking {company} in {vertical} — keen to share how we've helped peers like {analog}"
+    priority: 6
